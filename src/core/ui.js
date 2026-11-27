@@ -196,6 +196,24 @@ class UI {
                 ? $("#ca-edit").parent().after(topBtn)
                 : $("#ca-edit").after(topBtn);
         }
+        if (Constants.skin === "moeskin" && window.mw?.hook) {
+            mw.hook("moeskin.pagetools").add(({ addPageToolsButton }) => {
+                if ($("#ca-edit").length === 0 || $("#ca-wikiplus").length > 0) {
+                    return;
+                }
+                const $btn = addPageToolsButton(
+                    '<span style="align-self:center;font:0.7em bold;">W+</span>',
+                    i18n.translate("quickedit_topbtn")
+                );
+                $btn.attr("id", "ca-wikiplus").on("click", () => {
+                    onClick({
+                        sectionNumber: -1,
+                        targetPageName: Constants.currentPageName,
+                    });
+                });
+                $btn.insertAfter($(".page-tool-link#ca-edit"));
+            });
+        }
     }
 
     /**

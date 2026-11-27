@@ -215,36 +215,61 @@ html.skin-theme-clientpref-night .Wikiplus-InterBox {
     line-height: 1.5;
     border-radius: 0.2rem;
 }
-.skin-moeskin #Wikiplus-Edit-TopBtn {
-    display: flex;
+body.skin-moeskin #moe-page-tools #Wikiplus-Edit-TopBtn {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    color: var(--theme-button-color);
     background-color: var(--theme-accent-link-color);
-    line-height: 2;
+    line-height: 2rem;
+    font-size: 0.75rem;
     text-align: center;
     box-shadow: var(--theme-card-box-shadow);
-    transition: all .24s ease;
-    position: relative;
-    justify-content: center;
-    align-items: center;
+}
+body.skin-moeskin #moe-page-tools #Wikiplus-Edit-TopBtn a {
+    color: var(--theme-button-color);
+}
+body.skin-moeskin #moe-page-tools #ca-wikiplus {
     cursor: pointer;
 }
-.skin-moeskin #Wikiplus-Edit-TopBtn:hover {
-    color: var(--theme-accent-link-color);
-    box-shadow: var(--theme-card-box-shadow--hover);
-    background-color: var(--theme-button-color);
-}
-.skin-moeskin #Wikiplus-Edit-TopBtn a {
+body.skin-moeskin #moe-page-tools #ca-wikiplus + #Wikiplus-Edit-TopBtn {
     display: none;
 }
-.skin-moeskin #Wikiplus-Edit-TopBtn span::after {
-    content: 'W+';
-    display: inline-block;
-    font-weight: bold;
-    font-size: smaller;
-    transform: translateY(-2px);
+@media (max-width: 768px) {
+    .skin-moeskin .mobile-edit-button {
+        display: flex;
+        gap: 0.5em;
+    }
+    .skin-moeskin .mobile-edit-button #Wikiplus-Edit-TopBtn {
+        list-style: none;
+        height: 28px;
+    }
+    .skin-moeskin .mobile-edit-button #Wikiplus-Edit-TopBtn > span {
+        display: block;
+        height: 100%;
+    }
+    .skin-moeskin .mobile-edit-button #Wikiplus-Edit-TopBtn a {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        background-color: rgb(24 160 88 / 16%);
+        border-radius: 3px;
+        padding: 0 10px;
+        white-space: nowrap;
+        font-size: 14px;
+        transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #18a058;
+        line-height: 1;
+        user-select: none;
+    }
+    .skin-moeskin .mobile-edit-button #Wikiplus-Edit-TopBtn a:hover {
+        background: rgb(24 160 88 / 22%);
+    }
+    .skin-moeskin .mobile-edit-button #Wikiplus-Edit-TopBtn a:focus {
+        text-decoration: none;
+    }
 }
 html.dark #Wikiplus-Quickedit-Jump a,
 html.skin-theme-clientpref-night  #Wikiplus-Quickedit-Jump a {
